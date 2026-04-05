@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LifeFlow Blood Bank — Save Lives Today</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#C0162C; --red-deep:#8B0E1E; --red-mid:#A01224;
+  --red-light:#F5E6E8; --cream:#FAF7F4; --dark:#180810;
+  --mid:#5A3540; --pale:#F0E8EA; --white:#FFFFFF;
+  --gold:#C8943A; --green:#065F46;
+  --shadow:0 4px 30px rgba(192,22,44,.12);
+  --shadow-deep:0 12px 60px rgba(26,10,12,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+
+.page{display:none;} .page.active{display:block;}
+
+/* NAV */
+.public-nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(24,8,16,.65);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-drop{width:10px;height:14px;background:var(--red);border-radius:50% 50% 40% 40%;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
+.nav-brand span{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:rgba(255,255,255,.7);font-size:.88rem;text-decoration:none;letter-spacing:.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{padding:9px 22px;background:var(--red);color:var(--white);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.nav-cta:hover{background:var(--red-deep);}
+
+/* HERO */
+.hero-section{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1600&q=80');
+  background-size:cover;background-position:center;
+  filter:brightness(.32) saturate(1.3);
+}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,rgba(24,8,16,.95) 0%,rgba(140,14,30,.45) 55%,transparent 100%);}
+.hero-content{position:relative;z-index:2;max-width:640px;padding:0 52px;margin-top:90px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(192,22,44,.22);border:1px solid rgba(192,22,44,.45);
+  backdrop-filter:blur(8px);color:rgba(255,200,200,.92);
+  padding:6px 14px;border-radius:30px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;
+}
+.hero-badge .dot{width:7px;height:7px;background:#ff4d4d;border-radius:50%;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4rem);font-weight:900;color:var(--white);line-height:1.06;margin-bottom:20px;}
+.hero-content h1 em{color:var(--red);font-style:normal;}
+.hero-content p{color:rgba(255,255,255,.72);font-size:1.05rem;line-height:1.76;margin-bottom:38px;max-width:500px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-hp{padding:15px 34px;background:var(--red);color:var(--white);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 6px 28px rgba(192,22,44,.45);transition:all .25s;}
+.btn-hp:hover{background:var(--red-deep);transform:translateY(-2px);}
+.btn-ho{padding:15px 32px;background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:all .25s;backdrop-filter:blur(6px);}
+.btn-ho:hover{border-color:var(--white);background:rgba(255,255,255,.09);}
+.hero-stats{position:absolute;bottom:48px;right:52px;z-index:2;display:flex;gap:14px;}
+.hstat{background:rgba(255,255,255,.06);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 22px;text-align:center;color:var(--white);}
+.hstat .n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;}
+.hstat .l{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(255,255,255,.38),transparent);animation:sp 2s ease-in-out infinite;}
+@keyframes sp{0%,100%{opacity:.38;}50%{opacity:1;}}
+
+/* HOW IT WORKS */
+.how-section{padding:96px 52px;background:var(--white);}
+.sec-label{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+.sec-label::before{content:'';width:20px;height:2px;background:var(--red);}
+.sec-title{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;color:var(--dark);margin-bottom:12px;}
+.sec-sub{color:var(--mid);font-size:.96rem;line-height:1.72;max-width:540px;margin-bottom:54px;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+.step{position:relative;}
+.step-num{width:52px;height:52px;border-radius:14px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--red);margin-bottom:20px;}
+.step h3{font-size:1.04rem;font-weight:600;color:var(--dark);margin-bottom:8px;}
+.step p{font-size:.87rem;color:var(--mid);line-height:1.66;}
+.step-conn{position:absolute;top:26px;right:-18px;width:36px;height:2px;background:linear-gradient(to right,var(--red-light),transparent);}
+
+/* WHY DONATE */
+.why-section{display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+.why-img{position:relative;overflow:hidden;}
+.why-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.why-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--cream));}
+.why-content{padding:72px 56px;background:var(--cream);display:flex;flex-direction:column;justify-content:center;}
+.why-content blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:1.55rem;color:var(--dark);line-height:1.5;border-left:4px solid var(--red);padding-left:22px;margin-bottom:28px;}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.why-list li{display:flex;align-items:flex-start;gap:12px;font-size:.92rem;color:var(--mid);}
+.why-list li::before{content:'♥';color:var(--red);font-size:.88rem;flex-shrink:0;margin-top:2px;}
+
+/* GALLERY */
+.gallery-strip{display:grid;grid-template-columns:repeat(4,1fr);height:290px;overflow:hidden;}
+.gallery-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease;}
+.gallery-strip img:hover{transform:scale(1.07);}
+
+/* LOGIN SECTION */
+.login-section{padding:96px 52px;background:var(--dark);display:flex;gap:64px;align-items:flex-start;justify-content:center;position:relative;overflow:hidden;}
+.login-section::before{content:'';position:absolute;top:-200px;right:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(192,22,44,.16) 0%,transparent 70%);}
+.login-section::after{content:'';position:absolute;bottom:-160px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,148,58,.07) 0%,transparent 70%);}
+.login-info{max-width:400px;flex-shrink:0;position:relative;z-index:1;}
+.login-info h2{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700;color:var(--white);margin-bottom:14px;}
+.login-info p{color:rgba(255,255,255,.58);font-size:.92rem;line-height:1.76;margin-bottom:34px;}
+.trust-badges{display:flex;flex-direction:column;gap:12px;}
+.trust-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 16px;}
+.trust-icon{width:36px;height:36px;background:rgba(192,22,44,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trust-item span{font-size:.82rem;color:rgba(255,255,255,.55);}
+.trust-item strong{display:block;font-size:.87rem;color:var(--white);margin-bottom:2px;}
+
+.login-box{background:var(--white);border-radius:20px;padding:40px;width:100%;max-width:430px;box-shadow:var(--shadow-deep);position:relative;z-index:1;}
+.lbh{margin-bottom:26px;}
+.lbh h3{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.lbh p{font-size:.87rem;color:var(--mid);}
+
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);margin-bottom:7px;}
+.form-group input,.form-group select{width:100%;padding:13px 15px;border:1.5px solid #E5D8DA;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--dark);background:var(--cream);transition:all .2s;outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--red);background:var(--white);box-shadow:0 0 0 3px rgba(192,22,44,.08);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+.btn-primary{width:100%;padding:14px;background:var(--red);color:var(--white);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;letter-spacing:.02em;transition:all .25s;margin-top:4px;}
+.btn-primary:hover{background:var(--red-deep);transform:translateY(-1px);box-shadow:0 6px 20px rgba(192,22,44,.32);}
+.login-toggle{text-align:center;margin-top:20px;font-size:.87rem;color:var(--mid);}
+.login-toggle span{color:var(--red);font-weight:600;cursor:pointer;}
+.login-toggle span:hover{text-decoration:underline;}
+.err-msg{background:#FEE2E2;border:1px solid #FECACA;color:#991B1B;padding:10px 14px;border-radius:8px;font-size:.84rem;margin-bottom:14px;display:none;}
+
+/* EMERGENCY BAND */
+.emergency-band{background:var(--red);display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;color:var(--white);font-size:.88rem;font-weight:500;}
+.emergency-band strong{font-weight:700;}
+.eblink{animation:blink 1s infinite;}
+
+/* FOOTER */
+footer.main-footer{background:#100608;padding:64px 52px 0;border-top:1px solid rgba(255,255,255,.06);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;}
+.fb-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.fb-logo .drop{width:12px;height:16px;background:var(--red);border-radius:50% 50% 40% 40%;}
+.fb-logo span{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);}
+.footer-brand p{color:rgba(255,255,255,.42);font-size:.84rem;line-height:1.76;max-width:280px;margin-bottom:24px;}
+.footer-socials{display:flex;gap:10px;}
+.social-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.social-btn:hover{background:var(--red);}
+.footer-col h4{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.32);margin-bottom:18px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{color:rgba(255,255,255,.52);font-size:.84rem;text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-bottom p{font-size:.76rem;color:rgba(255,255,255,.28);}
+
+/* ══ INNER PAGES ══ */
+#dashboardPage,#donorPage,#findPage{min-height:100vh;display:flex;flex-direction:column;}
+
+.topbar{background:var(--white);border-bottom:1px solid var(--pale);padding:0 44px;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,0,0,.06);}
+.tb-brand{display:flex;align-items:center;gap:10px;}
+.tb-drop{width:10px;height:14px;background:var(--red);border-radius:50% 50% 40% 40%;}
+.tb-brand span{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--dark);}
+.tb-right{display:flex;align-items:center;gap:14px;}
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--pale);border-radius:30px;padding:5px 14px 5px 5px;}
+.user-avatar{width:30px;height:30px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.7rem;font-weight:700;}
+#userChipName{font-size:.84rem;font-weight:500;color:var(--dark);}
+.btn-logout{padding:8px 18px;background:transparent;border:1.5px solid var(--red);border-radius:8px;color:var(--red);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-logout:hover{background:var(--red);color:var(--white);}
+
+/* DASHBOARD HERO */
+.dash-hero{position:relative;overflow:hidden;background:var(--dark);}
+.dash-hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1400&q=80');background-size:cover;background-position:center top;opacity:.2;}
+.dash-hero-content{position:relative;z-index:1;padding:52px 52px 48px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.dash-hero-content h2{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;color:var(--white);margin-bottom:8px;}
+.dash-hero-content h2 span{color:var(--gold);}
+.dash-hero-content p{color:rgba(255,255,255,.62);font-size:.94rem;}
+.dash-stats{display:flex;gap:12px;}
+.dhs{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 22px;text-align:center;color:var(--white);}
+.dhs .n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.dhs .l{font-size:.67rem;color:rgba(255,255,255,.48);text-transform:uppercase;letter-spacing:.07em;}
+
+/* CARDS */
+.cards-section{padding:48px 52px;flex:1;}
+.cards-heading{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--dark);margin-bottom:24px;}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:840px;}
+.option-card{background:var(--white);border-radius:18px;overflow:hidden;cursor:pointer;position:relative;border:2px solid transparent;transition:all .3s;box-shadow:var(--shadow);}
+.option-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-deep);border-color:var(--red);}
+.card-img{height:190px;overflow:hidden;position:relative;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.option-card:hover .card-img img{transform:scale(1.08);}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,8,16,.55),transparent 50%);}
+.card-body{padding:24px 26px;}
+.card-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--red-light);line-height:1;margin-bottom:6px;}
+.option-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.option-card p{color:var(--mid);font-size:.84rem;line-height:1.62;}
+.card-arrow{position:absolute;bottom:22px;right:22px;width:34px;height:34px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.option-card:hover .card-arrow{background:var(--red);}
+
+/* INNER HERO */
+.inner-hero{position:relative;overflow:hidden;height:210px;display:flex;align-items:flex-end;padding:32px 52px;}
+.inner-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.28) saturate(1.4);}
+.inner-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(24,8,16,.85),rgba(140,14,30,.3));}
+.inner-hero-content{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;width:100%;}
+.inner-hero-content h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+.inner-hero-content p{color:rgba(255,255,255,.62);font-size:.87rem;}
+.back-btn-inner{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.back-btn-inner:hover{background:rgba(255,255,255,.18);}
+
+/* CONTENT AREA */
+.page-content{padding:40px 52px;flex:1;}
+.form-card{background:var(--white);border-radius:18px;padding:36px;box-shadow:var(--shadow);margin-bottom:28px;}
+.form-card-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.form-card-title::before{content:'';width:4px;height:20px;background:var(--red);border-radius:2px;}
+.success-msg{display:none;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;padding:12px 16px;border-radius:10px;font-size:.87rem;font-weight:500;margin-bottom:18px;align-items:center;gap:10px;}
+.success-msg.show{display:flex;}
+
+/* TABLE */
+.table-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+.table-header{padding:20px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--pale);}
+.table-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--dark);}
+.count-badge{background:var(--red-light);color:var(--red);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--red);color:var(--white);padding:12px 18px;text-align:left;font-size:.73rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+td{padding:12px 18px;font-size:.84rem;color:var(--dark);border-bottom:1px solid var(--pale);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FFF8F8;}
+.blood-badge{display:inline-block;background:var(--red);color:var(--white);padding:3px 10px;border-radius:20px;font-size:.73rem;font-weight:700;}
+
+/* ACCESS GATE */
+.access-gate{background:var(--white);border-radius:18px;padding:50px;box-shadow:var(--shadow);text-align:center;max-width:440px;margin:0 auto;}
+.gate-icon{width:80px;height:80px;background:var(--red-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+.access-gate h3{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;color:var(--dark);margin-bottom:10px;}
+.access-gate p{color:var(--mid);font-size:.9rem;line-height:1.66;margin-bottom:24px;}
+
+/* SEARCH */
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.search-bar select,.search-bar input{flex:1;min-width:140px;padding:11px 14px;border:1.5px solid #E5D8DA;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--dark);background:var(--cream);outline:none;transition:border-color .2s;}
+.search-bar select:focus,.search-bar input:focus{border-color:var(--red);}
+.btn-search{padding:11px 22px;background:var(--red);color:var(--white);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn-search:hover{background:var(--red-deep);}
+.btn-outline{padding:11px 22px;background:transparent;color:var(--mid);border:1.5px solid #E5D8DA;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-outline:hover{border-color:var(--mid);background:var(--mid);color:var(--white);}
+.results-info{color:var(--mid);font-size:.84rem;margin-bottom:14px;}
+.results-info strong{color:var(--red);}
+.no-results{text-align:center;padding:54px;color:var(--mid);}
+.no-results svg{opacity:.22;margin-bottom:14px;}
+
+/* INNER FOOTER */
+.inner-footer{background:#100608;padding:26px 52px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06);margin-top:auto;}
+.inner-footer p{font-size:.76rem;color:rgba(255,255,255,.28);}
+.if-brand{display:flex;align-items:center;gap:8px;}
+.if-brand .drop{width:8px;height:11px;background:var(--red);border-radius:50% 50% 40% 40%;}
+.if-brand span{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.38);}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.anim{animation:fadeUp .5s ease forwards;}
+.d1{animation-delay:.1s;opacity:0;}.d2{animation-delay:.2s;opacity:0;}.d3{animation-delay:.3s;opacity:0;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .public-nav{padding:14px 24px;}.nav-links{display:none;}
+  .hero-content{padding:0 24px;}
+  .hero-stats{right:24px;bottom:28px;flex-direction:column;gap:10px;}
+  .how-section,.login-section{padding:60px 24px;}
+  .steps{grid-template-columns:1fr;}.step-conn{display:none;}
+  .why-section{grid-template-columns:1fr;}.why-img{height:280px;}
+  .gallery-strip{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .login-section{flex-direction:column;}
+  .topbar{padding:0 20px;}
+  .dash-hero-content{padding:36px 24px;}
+  .cards-section{padding:32px 20px;}.cards-grid{grid-template-columns:1fr;}
+  .inner-hero{padding:24px 20px;}
+  .page-content{padding:28px 20px;}
+  .inner-footer{padding:18px 20px;}
+  main-footer{padding:48px 24px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LANDING / LOGIN PAGE ══════════ -->
+<div id="loginPage" class="page active">
+
+  <nav class="public-nav">
+    <div class="nav-brand">
+      <div class="nav-drop"></div>
+      <span>LifeFlow</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Donate</a>
+      <a href="#">Find Blood</a>
+      <a href="#">Contact</a>
+    </div>
+    <button class="nav-cta" onclick="scrollToLogin()">Sign In →</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><div class="dot"></div>India's #1 Blood Bank Network</div>
+      <h1>Every Drop <em>Saves</em><br/>a Life</h1>
+      <p>LifeFlow connects blood donors with patients in need across India. Register, donate, and track availability — all in one secure, trusted platform.</p>
+      <div class="hero-btns">
+        <button class="btn-hp" onclick="scrollToLogin()">Get Started Free</button>
+        <button class="btn-ho" onclick="scrollToLogin()">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">12K+</div><div class="l">Donors</div></div>
+      <div class="hstat"><div class="n">340+</div><div class="l">Hospitals</div></div>
+      <div class="hstat"><div class="n">98%</div><div class="l">Match Rate</div></div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="sec-label">How It Works</div>
+    <h2 class="sec-title">Simple Steps to Save a Life</h2>
+    <p class="sec-sub">Our platform makes blood donation and coordination seamless for hospitals, donors, and patients alike.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Create an Account</h3>
+        <p>Register as hospital staff, administrator, or physician to access the LifeFlow blood management portal securely.</p>
+        <div class="step-conn"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Register Donors</h3>
+        <p>Add blood donors to our centralised database with their blood group, contact details, and donation history.</p>
+        <div class="step-conn"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Find &amp; Match</h3>
+        <p>Search for compatible donors by blood group and city. Instantly connect donors with patients who need blood.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY DONATE -->
+  <section class="why-section">
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&q=80" alt="Blood donation"/>
+    </div>
+    <div class="why-content">
+      <div class="sec-label">Why Donate</div>
+      <blockquote>"One donation can save up to three lives."</blockquote>
+      <ul class="why-list">
+        <li>Safe, fast, and painless — takes only 10–15 minutes</li>
+        <li>Blood supply restores within 24–48 hours in healthy adults</li>
+        <li>Regular donation reduces risk of heart disease in donors</li>
+        <li>Critical for surgeries, trauma, cancer treatment &amp; childbirth</li>
+        <li>Over 14,000 units of blood needed every single day in India</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <div class="gallery-strip">
+    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&q=75" alt="Medical lab" loading="lazy"/>
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=75" alt="Blood samples" loading="lazy"/>
+    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500&q=75" alt="Doctor" loading="lazy"/>
+    <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=500&q=75" alt="Hospital" loading="lazy"/>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <section class="login-section" id="loginSection">
+    <div class="login-info">
+      <h2>Access the Portal</h2>
+      <p>Sign in to manage donors, track blood inventory, and connect with patients across the LifeFlow network.</p>
+      <div class="trust-badges">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div><strong>Secure &amp; Encrypted</strong><span>All data protected with 256-bit SSL encryption</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div><strong>Role-Based Access</strong><span>Staff, Admin &amp; Physician levels</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div><strong>24 / 7 Available</strong><span>Round-the-clock access for emergencies</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-box">
+      <div class="lbh">
+        <h3 id="authTitle">Welcome Back</h3>
+        <p id="authSub">Sign in to your LifeFlow account</p>
+      </div>
+      <div class="err-msg" id="errMsg"></div>
+
+      <div id="loginForm">
+        <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="you@hospital.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPwd" placeholder="••••••••"/></div>
+        <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+        <div class="login-toggle">No account? <span onclick="toggleAuth('register')">Create one free</span></div>
+      </div>
+
+      <div id="registerForm" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="regFirst" placeholder="Ravi"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="regLast" placeholder="Kumar"/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="regEmail" placeholder="you@hospital.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="regPwd" placeholder="Min 6 characters"/></div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="regRole">
+            <option value="staff">Blood Bank Staff</option>
+            <option value="admin">Administrator</option>
+            <option value="doctor">Doctor / Physician</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+        <div class="login-toggle">Already registered? <span onclick="toggleAuth('login')">Sign in</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY + FOOTER -->
+  <div class="emergency-band">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.69 19.79 19.79 0 01.22 4.92 2 2 0 012.18 2.7h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.09a16 16 0 006 6l1.46-1.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.28 17z"/></svg>
+    <span class="eblink">🩸</span>
+    <strong>Emergency Blood Helpline:</strong> 1800-XXX-XXXX &nbsp;|&nbsp; Available 24 × 7
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="fb-logo"><div class="drop"></div><span>LifeFlow</span></div>
+        <p>India's most trusted blood bank management platform, connecting donors with patients who need it most — since 2018.</p>
+        <div class="footer-socials">
+          <div class="social-btn"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" width="16" height="16"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+          <div class="social-btn"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" width="16" height="16"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></div>
+          <div class="social-btn"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Donor Registration</a></li>
+          <li><a href="#">Blood Search</a></li>
+          <li><a href="#">Emergency Request</a></li>
+          <li><a href="#">Inventory Tracking</a></li>
+          <li><a href="#">Reports &amp; Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Blood Groups</h4>
+        <ul>
+          <li><a href="#">A+ / A−</a></li>
+          <li><a href="#">B+ / B−</a></li>
+          <li><a href="#">O+ / O−</a></li>
+          <li><a href="#">AB+ / AB−</a></li>
+          <li><a href="#">Rare Groups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LifeFlow Blood Bank. All rights reserved. | Rajamahendravaram, Andhra Pradesh, India</p>
+      <p>Licensed by the Indian Blood Transfusion Council</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div id="dashboardPage" class="page">
+  <div class="topbar">
+    <div class="tb-brand"><div class="tb-drop"></div><span>LifeFlow</span></div>
+    <div class="tb-right">
+      <div class="user-chip"><div class="user-avatar" id="userAvatar">RK</div><span id="userChipName">Loading…</span></div>
+      <button class="btn-logout" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="dash-hero">
+    <div class="dash-hero-bg"></div>
+    <div class="dash-hero-content">
+      <div>
+        <h2>Good day, <span id="welcomeName">User</span> 👋</h2>
+        <p>What would you like to manage today?</p>
+      </div>
+      <div class="dash-stats">
+        <div class="dhs"><div class="n" id="statDonors">0</div><div class="l">Total Donors</div></div>
+        <div class="dhs"><div class="n">8</div><div class="l">Blood Types</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-section">
+    <p class="cards-heading">Choose an Option</p>
+    <div class="cards-grid">
+      <div class="option-card anim d1" onclick="showPage('donorPage')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=700&q=75" alt="Blood Donor"/>
+        </div>
+        <div class="card-body">
+          <div class="card-num">01</div>
+          <h3>Blood Donor</h3>
+          <p>Register a new donor and store their information in the LifeFlow database.</p>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 16 16" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </div>
+      </div>
+
+      <div class="option-card anim d2" onclick="showPage('findPage')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=75" alt="Find Donor"/>
+        </div>
+        <div class="card-body">
+          <div class="card-num">02</div>
+          <h3>Find Donor</h3>
+          <p>Search for available blood donors by blood group or city. Requires access permission.</p>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 16 16" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="inner-footer">
+    <div class="if-brand"><div class="drop"></div><span>LifeFlow Blood Bank</span></div>
+    <p>© 2025 LifeFlow. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ══════════ DONOR REGISTRATION ══════════ -->
+<div id="donorPage" class="page">
+  <div class="topbar">
+    <div class="tb-brand"><div class="tb-drop"></div><span>LifeFlow</span></div>
+    <div class="tb-right">
+      <button onclick="showPage('dashboardPage')" style="display:flex;align-items:center;gap:7px;background:none;border:1.5px solid #E5D8DA;border-radius:8px;padding:8px 15px;color:var(--mid);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;">← Dashboard</button>
+      <button class="btn-logout" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="inner-hero">
+    <div class="inner-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1400&q=75');"></div>
+    <div class="inner-hero-content">
+      <div>
+        <h2>🩸 Register a Donor</h2>
+        <p>Add new blood donors to the LifeFlow central database</p>
+      </div>
+      <button class="back-btn-inner" onclick="showPage('dashboardPage')">← Back to Dashboard</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="form-card anim">
+      <div class="form-card-title">Donor Information</div>
+      <div class="success-msg" id="donorSuccess">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#065F46" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M7 10l2 2 4-4" stroke-linecap="round"/></svg>
+        Donor registered successfully and saved to database!
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="dName" placeholder="Arjun Reddy"/></div>
+        <div class="form-group"><label>Age *</label><input type="number" id="dAge" placeholder="25" min="18" max="65"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Blood Group *</label>
+          <select id="dBlood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+        <div class="form-group"><label>Gender *</label>
+          <select id="dGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="dPhone" placeholder="+91 98765 43210"/></div>
+        <div class="form-group"><label>City *</label><input type="text" id="dCity" placeholder="Rajamahendravaram"/></div>
+      </div>
+      <div class="form-group"><label>Last Donation Date</label><input type="date" id="dDate"/></div>
+      <button class="btn-primary" onclick="registerDonor()" style="max-width:220px;margin-top:6px;">Register Donor →</button>
+    </div>
+
+    <div class="table-card anim d2" id="donorTableWrap" style="display:none;">
+      <div class="table-header">
+        <h3>Registered Donors</h3>
+        <span class="count-badge" id="donorCount">0</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Age</th><th>Blood</th><th>Gender</th><th>City</th><th>Phone</th><th>Last Donation</th></tr></thead>
+          <tbody id="donorTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="inner-footer">
+    <div class="if-brand"><div class="drop"></div><span>LifeFlow Blood Bank</span></div>
+    <p>© 2025 LifeFlow. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ══════════ FIND DONOR ══════════ -->
+<div id="findPage" class="page">
+  <div class="topbar">
+    <div class="tb-brand"><div class="tb-drop"></div><span>LifeFlow</span></div>
+    <div class="tb-right">
+      <button onclick="showPage('dashboardPage')" style="display:flex;align-items:center;gap:7px;background:none;border:1.5px solid #E5D8DA;border-radius:8px;padding:8px 15px;color:var(--mid);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;">← Dashboard</button>
+      <button class="btn-logout" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="inner-hero">
+    <div class="inner-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1400&q=75');"></div>
+    <div class="inner-hero-content">
+      <div>
+        <h2>🔍 Find a Donor</h2>
+        <p>Search the LifeFlow donor database for blood matches</p>
+      </div>
+      <button class="back-btn-inner" onclick="showPage('dashboardPage')">← Back to Dashboard</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div id="accessGate" class="anim">
+      <div class="access-gate">
+        <div class="gate-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#C0162C" stroke-width="2" stroke-linecap="round" width="40" height="40"><rect x="8" y="18" width="24" height="18" rx="3"/><path d="M13 18v-6a7 7 0 0114 0v6"/><circle cx="20" cy="27" r="2" fill="#C0162C" stroke="none"/></svg>
+        </div>
+        <h3>Access Permission Required</h3>
+        <p>Viewing donor contact details is restricted to authorised personnel. Enter your access code to proceed.</p>
+        <div class="form-group" style="text-align:left;margin-bottom:14px;">
+          <label>Access Code</label>
+          <input type="password" id="accessCode" placeholder="Enter your access code" style="width:100%;padding:13px 15px;border:1.5px solid #E5D8DA;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--dark);background:var(--cream);outline:none;"/>
+          <p style="font-size:.74rem;color:var(--mid);margin-top:6px;">Demo access code: <strong>lifeflow123</strong></p>
+        </div>
+        <div class="err-msg" id="accessErr" style="margin-bottom:12px;text-align:left;"></div>
+        <button class="btn-primary" onclick="grantAccess()">Verify &amp; Access →</button>
+      </div>
+    </div>
+
+    <div id="searchInterface" style="display:none;">
+      <div class="form-card anim" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:.84rem;color:#065F46;font-weight:500;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#065F46" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M6 8l1.5 1.5L10 6" stroke-linecap="round"/></svg>
+          Access granted — Donor database is now unlocked
+        </div>
+        <div class="search-bar">
+          <select id="filterBlood">
+            <option value="">All Blood Groups</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+          <input type="text" id="filterCity" placeholder="Filter by city…"/>
+          <button class="btn-search" onclick="searchDonors()">Search</button>
+          <button class="btn-outline" onclick="clearSearch()">Clear</button>
+        </div>
+        <p class="results-info" id="resultsInfo"></p>
+      </div>
+
+      <div class="table-card anim d2" id="findTableCard" style="display:none;">
+        <div class="table-header">
+          <h3>Matching Donors</h3>
+          <span class="count-badge" id="findCount">0</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Age</th><th>Blood</th><th>Gender</th><th>City</th><th>Phone</th><th>Last Donation</th></tr></thead>
+            <tbody id="findTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="no-results" id="noResults" style="display:none;">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#5A3540" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><path d="M40 40l-8-8"/><path d="M20 24h8M24 20v8" stroke-linecap="round"/></svg>
+        <p style="margin-top:10px;">No donors found matching your criteria.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="inner-footer">
+    <div class="if-brand"><div class="drop"></div><span>LifeFlow Blood Bank</span></div>
+    <p>© 2025 LifeFlow. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+const USERS_KEY='lf_users',DONORS_KEY='lf_donors',SESSION_KEY='lf_session',ACCESS_CODE='lifeflow123';
+const getUsers=()=>JSON.parse(localStorage.getItem(USERS_KEY)||'[]');
+const saveUsers=u=>localStorage.setItem(USERS_KEY,JSON.stringify(u));
+const getDonors=()=>JSON.parse(localStorage.getItem(DONORS_KEY)||'[]');
+const saveDonors=d=>localStorage.setItem(DONORS_KEY,JSON.stringify(d));
+const getSession=()=>JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
+const saveSession=s=>sessionStorage.setItem(SESSION_KEY,JSON.stringify(s));
+const clearSession=()=>sessionStorage.removeItem(SESSION_KEY);
+
+function scrollToLogin(){document.getElementById('loginSection').scrollIntoView({behavior:'smooth'});}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='donorPage') renderDonorTable();
+  if(id==='findPage') resetAccessGate();
+  if(id==='dashboardPage') updateDashStats();
+}
+
+function toggleAuth(mode){
+  document.getElementById('errMsg').style.display='none';
+  if(mode==='register'){
+    document.getElementById('loginForm').style.display='none';
+    document.getElementById('registerForm').style.display='block';
+    document.getElementById('authTitle').textContent='Create Account';
+    document.getElementById('authSub').textContent='Join the LifeFlow blood bank portal';
+  } else {
+    document.getElementById('registerForm').style.display='none';
+    document.getElementById('loginForm').style.display='block';
+    document.getElementById('authTitle').textContent='Welcome Back';
+    document.getElementById('authSub').textContent='Sign in to your LifeFlow account';
+  }
+}
+
+function showErr(msg){const el=document.getElementById('errMsg');el.textContent=msg;el.style.display='block';}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pwd=document.getElementById('loginPwd').value;
+  if(!email||!pwd){showErr('Please fill in all fields.');return;}
+  const user=getUsers().find(u=>u.email===email&&u.pwd===pwd);
+  if(!user){showErr('Invalid email or password.');return;}
+  saveSession(user);loadDashboard(user);
+}
+
+function doRegister(){
+  const first=document.getElementById('regFirst').value.trim();
+  const last=document.getElementById('regLast').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pwd=document.getElementById('regPwd').value;
+  const role=document.getElementById('regRole').value;
+  if(!first||!last||!email||!pwd){showErr('Please fill in all fields.');return;}
+  if(pwd.length<6){showErr('Password must be at least 6 characters.');return;}
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){showErr('An account with this email already exists.');return;}
+  const user={first,last,email,pwd,role};
+  users.push(user);saveUsers(users);saveSession(user);loadDashboard(user);
+}
+
+function loadDashboard(user){
+  const name=user.first||user.email.split('@')[0];
+  document.getElementById('welcomeName').textContent=name;
+  document.getElementById('userChipName').textContent=(`${user.first||''} ${user.last||''}`).trim()||user.email;
+  document.getElementById('userAvatar').textContent=((user.first||'?')[0]+(user.last||'?')[0]).toUpperCase();
+  updateDashStats();showPage('dashboardPage');
+}
+
+function updateDashStats(){document.getElementById('statDonors').textContent=getDonors().length;}
+
+function logout(){
+  clearSession();
+  ['loginEmail','loginPwd'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('errMsg').style.display='none';
+  showPage('loginPage');window.scrollTo(0,0);
+}
+
+function registerDonor(){
+  const name=document.getElementById('dName').value.trim();
+  const age=document.getElementById('dAge').value.trim();
+  const blood=document.getElementById('dBlood').value;
+  const gender=document.getElementById('dGender').value;
+  const phone=document.getElementById('dPhone').value.trim();
+  const city=document.getElementById('dCity').value.trim();
+  const date=document.getElementById('dDate').value;
+  if(!name||!age||!blood||!gender||!phone||!city){alert('Please fill in all required fields.');return;}
+  const donors=getDonors();
+  donors.push({id:Date.now(),name,age,blood,gender,phone,city,date:date||'—'});
+  saveDonors(donors);
+  ['dName','dAge','dPhone','dCity','dDate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dBlood').value='';document.getElementById('dGender').value='';
+  const s=document.getElementById('donorSuccess');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),3500);
+  renderDonorTable();
+}
+
+function renderDonorTable(){
+  const donors=getDonors();
+  const wrap=document.getElementById('donorTableWrap');
+  if(donors.length===0){wrap.style.display='none';return;}
+  wrap.style.display='block';
+  document.getElementById('donorCount').textContent=donors.length;
+  document.getElementById('donorTableBody').innerHTML=donors.map((d,i)=>`
+    <tr><td>${i+1}</td><td><strong>${d.name}</strong></td><td>${d.age}</td>
+    <td><span class="blood-badge">${d.blood}</span></td>
+    <td>${d.gender}</td><td>${d.city}</td><td>${d.phone}</td><td>${d.date}</td></tr>`).join('');
+}
+
+function resetAccessGate(){
+  document.getElementById('accessGate').style.display='block';
+  document.getElementById('searchInterface').style.display='none';
+  document.getElementById('accessCode').value='';
+  document.getElementById('accessErr').style.display='none';
+}
+
+function grantAccess(){
+  const code=document.getElementById('accessCode').value.trim();
+  const err=document.getElementById('accessErr');
+  if(code!==ACCESS_CODE){err.textContent='Invalid access code. Please try again.';err.style.display='block';return;}
+  document.getElementById('accessGate').style.display='none';
+  document.getElementById('searchInterface').style.display='block';
+  searchDonors();
+}
+
+function searchDonors(){
+  const blood=document.getElementById('filterBlood').value;
+  const city=document.getElementById('filterCity').value.trim().toLowerCase();
+  let donors=getDonors();
+  if(blood) donors=donors.filter(d=>d.blood===blood);
+  if(city) donors=donors.filter(d=>d.city.toLowerCase().includes(city));
+  document.getElementById('resultsInfo').innerHTML=`Showing <strong>${donors.length}</strong> donor(s)`;
+  const card=document.getElementById('findTableCard');
+  const noRes=document.getElementById('noResults');
+  if(donors.length===0){card.style.display='none';noRes.style.display='block';return;}
+  noRes.style.display='none';card.style.display='block';
+  document.getElementById('findCount').textContent=donors.length;
+  document.getElementById('findTableBody').innerHTML=donors.map((d,i)=>`
+    <tr><td>${i+1}</td><td><strong>${d.name}</strong></td><td>${d.age}</td>
+    <td><span class="blood-badge">${d.blood}</span></td>
+    <td>${d.gender}</td><td>${d.city}</td><td>${d.phone}</td><td>${d.date}</td></tr>`).join('');
+}
+
+function clearSearch(){
+  document.getElementById('filterBlood').value='';
+  document.getElementById('filterCity').value='';
+  searchDonors();
+}
+
+window.addEventListener('DOMContentLoaded',()=>{const s=getSession();if(s)loadDashboard(s);});
+</script>
+</body>
+</html>
